@@ -1,0 +1,4 @@
+build/
+firmware/
+__pycache__/
+cells/own/

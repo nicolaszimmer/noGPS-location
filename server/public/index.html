@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cell map</title>
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<link rel="stylesheet" href="/style.css">
+<body>
+<header>
+  <h1>Cell map</h1>
+  <label>Device <select id="device"></select></label>
+  <div class="days">
+    <button id="before" aria-label="Previous day">‹</button>
+    <input id="day" type="date" aria-label="Day">
+    <button id="after" aria-label="Next day">›</button>
+  </div>
+  <form method="post" action="/logout"><button>Log out</button></form>
+</header>
+<main>
+  <div id="map" role="region" aria-label="Map"></div>
+  <section aria-label="Stays">
+    <form id="view" aria-label="What the map shows">
+      <fieldset>
+        <legend>Show</legend>
+        <label><input type="radio" name="as" value="each" checked> each observation</label>
+        <label><input type="radio" name="as" value="stays"> stays: those near one place together</label>
+      </fieldset>
+      <div class="times">
+        <label>From <input id="from" type="time" value="00:00"></label>
+        <label>to <input id="to" type="time" value="23:59"></label>
+      </div>
+      <div class="gpx">
+        <label class="file">Compare with a GPS track (GPX)<input id="gpx" type="file" accept=".gpx,application/gpx+xml"></label>
+        <button id="no-gpx" type="button" hidden>Remove the track</button>
+      </div>
+      <label id="only" hidden><input id="during" type="checkbox" checked> only observations made while the track was recorded</label>
+      <label><input id="route" type="checkbox" checked> the way that the observations tell</label>
+      <label><input id="tiles" type="checkbox" checked> map in the background</label>
+      <p class="note">The track stays in this browser. Without the map a picture shows less of where you were, but the shape of the way is still there.</p>
+    </form>
+    <p id="summary" role="status"></p>
+    <ul id="legend" hidden><li><i class="dot"></i>by the cells</li><li><i class="way"></i>the way by them</li><li><i class="line"></i>the way by GPS</li><li><i class="off"></i>how far off</li></ul>
+    <ol id="stays"></ol>
+    <footer>
+      <p>A circle holds the true position in about two of three cases. Cells whose message could not be read help to narrow it down by their number; whose they are, nobody claims. Base stations: Mozilla Location Service, last export of March 2024<span id="beacondb" hidden>, and beaconDB for what is not in there</span>. <span id="sources"></span> <span id="keep"></span></p>
+      <button id="delete" class="danger">Delete everything of this device</button>
+    </footer>
+  </section>
+</main>
+<script src="/vendor/leaflet.js"></script>
+<script type="module" src="/map.js"></script>
+</body>
+</html>

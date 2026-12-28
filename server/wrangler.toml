@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+name = "cell-map"
+main = "src/index.js"
+compatibility_date = "2026-09-01"
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "cell-map"
+database_id = "00000000-0000-0000-0000-000000000000"   # 'npx wrangler d1 create cell-map' tells yours
+
+[triggers]
+crons = ["17 3 * * *"]                                  # once a day: what is too old goes
+
+[vars]
+KEEP_DAYS = "90"
+BEACONDB = ""                                           # "https://api.beacondb.net/v1/geolocate": ask there for stations missing in ../cells/ (README)
+
+# Secret, set with 'npx wrangler secret put VIEW_KEY': the password for the map, 20 characters or more
